@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Convite - Aniversário Amanda Maia</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff7eb9, #ff65a3, #7afcff, #feff9c);
+      background-size: 400% 400%;
+      animation: gradient 15s ease infinite;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #333;
+    }
+    @keyframes gradient {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+    .container {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+      padding: 30px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      display: none;
+    }
+    .active {
+      display: block;
+      animation: fadeIn 0.6s;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    button {
+      background: #ff65a3;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #ff4081;
+    }
+    input {
+      margin-top: 10px;
+      padding: 10px;
+      width: 90%;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+    .pix-box {
+      background: #fff3cd;
+      border: 1px dashed #ff9800;
+      padding: 10px;
+      border-radius: 10px;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+    .copy-box {
+      background: #f1f1f1;
+      border: 1px solid #ddd;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 20px;
+      font-size: 14px;
+      text-align: left;
+    }
+    .foto {
+      /* A classe .foto permanece a mesma */
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      margin-bottom: 15px;
+      object-fit: cover;
+      border: 3px solid #ff65a3;
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="container active" id="page1">
+    <img src="image_bdf1f1.jpg" alt="Amanda Maia" class="foto"> 
+    <h2>🎉 Convite Especial 🎉</h2>
+    <p>Você está convidado para o aniversário de <strong>Amanda Maia</strong>!</p>
+    <p><b>🗓 Dia 11 de outubro</b> às <b>20h</b></p>
+    <p>Vai ter muita diversão e uma mesa de drinks incrível 🍹✨</p>
+    <button onclick="nextPage(2)">Confirmar Presença</button>
+  </div>
+
+  <div class="container" id="page2">
+    <img src="image_bdf1f1.jpg" alt="Amanda Maia" class="foto"> 
+    <h3>Qual o seu nome?</h3>
+    <input type="text" id="nome" placeholder="Digite seu nome">
+    <button onclick="nextPage(3)">Avançar</button>
+  </div>
+
+  <div class="container" id="page3">
+    <img src="image_bdf1f1.jpg" alt="Amanda Maia" class="foto"> 
+    <h3>Contribuição para a mesa de drinks 🍸</h3>
+    <p>Mínimo de R$ 30,00</p>
+    <button onclick="setValor(30)">Contribuir com R$30</button>
+    <br>
+    <input type="number" id="valor" placeholder="Outro valor (R$)">
+    <button onclick="nextPage(4)">Avançar</button>
+  </div>
+
+  <div class="container" id="page4">
+    <img src="image_bdf1f1.jpg" alt="Amanda Maia" class="foto"> 
+    <h3>Faça sua contribuição via PIX</h3>
+    <div class="pix-box">📱 Chave PIX: <br><b>98 9 81816044</b></div>
+    <button onclick="nextPage(5)">Clique aqui para confirmar sua presença nesse dia histórico 🎊</button>
+  </div>
+
+  <div class="container" id="page5">
+    <img src="image_bdf1f1.jpg" alt="Amanda Maia" class="foto"> 
+    <h3>Resumo</h3>
+    <div class="copy-box" id="resumo"></div>
+    <button onclick="copiarResumo()">Copiar e enviar para Amanda 📩</button>
+  </div>
+
+  <script>
+    let userData = {
+      nome: "",
+      valor: 0
+    };
+
+    function nextPage(page) {
+      document.querySelectorAll(".container").forEach(c => c.classList.remove("active"));
+      document.getElementById("page" + page).classList.add("active");
+
+      if (page === 3) {
+        // Garantindo que o nome não seja vazio
+        let nomeDigitado = document.getElementById("nome").value.trim();
+        userData.nome = nomeDigitado === "" ? "Convidado(a)" : nomeDigitado;
+      }
+
+      if (page === 4) {
+        let valorDigitado = document.getElementById("valor").value;
+        // Verifica se o valor digitado é válido e maior ou igual a R$ 30,00
+        let valorNumerico = parseFloat(valorDigitado);
+        if (valorDigitado && !isNaN(valorNumerico) && valorNumerico >= 30) {
+          userData.valor = valorNumerico;
+        } else if (valorDigitado && !isNaN(valorNumerico) && valorNumerico < 30) {
+           // Opcional: Alerta se o valor for menor que o mínimo
+           alert("A contribuição mínima é de R$ 30,00. Seu valor será ajustado para R$ 30,00.");
+           userData.valor = 30;
+        } else {
+           // Se nada for digitado ou for inválido, assume o mínimo de R$ 30,00
+           userData.valor = 30;
+        }
+      }
+
+      if (page === 5) {
+        let resumo = `
+        Conte comigo, ${userData.nome}!<br>
+        Minha contribuição para a mesa de drinks é de R$ ${userData.valor.toFixed(2).replace('.', ',')} 🍹<br>
+        Estarei presente no aniversário da Amanda Maia dia 11/10 às 20h 🎂🎊
+        `;
+        document.getElementById("resumo").innerHTML = resumo;
+      }
+    }
+
+    function setValor(v) {
+      userData.valor = v;
+      nextPage(4);
+    }
+
+    function copiarResumo() {
+      let texto = document.getElementById("resumo").innerText + "\nReceba minha cachaça! 🥃";
+      navigator.clipboard.writeText(texto).then(() => {
+        alert("Resumo copiado! Agora é só colar e enviar para Amanda 🎉");
+      });
+    }
+  </script>
+</body>
+</html>
